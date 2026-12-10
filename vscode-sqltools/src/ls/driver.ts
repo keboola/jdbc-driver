@@ -25,6 +25,7 @@ import {
   HISTORY_PAGE_SIZE,
   CANCEL_REASON,
 } from '../constants';
+import { keboolaFetch } from '../http';
 import {
   KeboolaCredentials,
   QueryJobResponse,
@@ -991,7 +992,7 @@ export default class KeboolaDriver
 
         let response: Response;
         try {
-          response = await fetch(url, {
+          response = await keboolaFetch(url, {
             method,
             headers: {
               'X-StorageApi-Token': this.creds.token,

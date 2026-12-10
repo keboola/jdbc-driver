@@ -42,6 +42,7 @@ public class JobQueueClient {
         this.token = token;
 
         this.httpClient = new OkHttpClient.Builder()
+                .addInterceptor(new UserAgentInterceptor())
                 .connectTimeout(DriverConfig.HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .readTimeout(DriverConfig.HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .writeTimeout(DriverConfig.HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS)
