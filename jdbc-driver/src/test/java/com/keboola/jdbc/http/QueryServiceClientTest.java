@@ -1,5 +1,6 @@
 package com.keboola.jdbc.http;
 
+import com.keboola.jdbc.config.DriverConfig;
 import com.keboola.jdbc.exception.KeboolaJdbcException;
 import com.keboola.jdbc.http.model.JobStatus;
 import com.keboola.jdbc.http.model.QueryJob;
@@ -78,6 +79,16 @@ class QueryServiceClientTest {
         assertTrue(reqBody.contains("SELECT 1"), reqBody);
         assertTrue(reqBody.contains("SELECT 2"), reqBody);
         assertFalse(reqBody.contains("sessionId"), "No sessionId expected when not provided: " + reqBody);
+    }
+
+    @Test
+    void request_sendsDriverUserAgent() throws Exception {
+        server.enqueue(jsonResponse(200, Collections.singletonMap("queryJobId", "job-1")));
+
+        client.submitJob(1L, 2L, Collections.singletonList("SELECT 1"));
+
+        assertEquals("keboola-jdbc-driver/" + DriverConfig.DRIVER_VERSION,
+                server.takeRequest().getHeader("User-Agent"));
     }
 
     @Test

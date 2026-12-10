@@ -33,6 +33,9 @@ public final class DriverConfig {
      */
     public static final String QUERY_TAG_CLIENT = "jdbc-driver";
 
+    /** Sent on every HTTP request, so the server can see which driver version a user runs. */
+    public static final String USER_AGENT = "keboola-jdbc-driver/" + DRIVER_VERSION;
+
     private static String loadVersion() {
         try (InputStream in = DriverConfig.class.getResourceAsStream("/version.properties")) {
             if (in != null) {

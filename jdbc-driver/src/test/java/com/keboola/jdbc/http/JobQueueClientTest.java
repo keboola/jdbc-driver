@@ -1,6 +1,7 @@
 package com.keboola.jdbc.http;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.keboola.jdbc.config.DriverConfig;
 import com.keboola.jdbc.exception.KeboolaJdbcException;
 import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
@@ -100,6 +101,16 @@ class JobQueueClientTest {
         server.enqueue(rawResponse(200, "{not json"));
 
         assertThrows(KeboolaJdbcException.class, () -> client.listJobs(10));
+    }
+
+    @Test
+    void request_sendsDriverUserAgent() throws Exception {
+        server.enqueue(jsonResponse(200, Collections.emptyList()));
+
+        client.listJobs(10);
+
+        assertEquals("keboola-jdbc-driver/" + DriverConfig.DRIVER_VERSION,
+                server.takeRequest().getHeader("User-Agent"));
     }
 
     @Test

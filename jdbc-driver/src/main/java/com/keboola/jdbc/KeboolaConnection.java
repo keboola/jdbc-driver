@@ -168,7 +168,7 @@ public class KeboolaConnection implements Connection {
      * Builds the keys the driver adds to the Snowflake QUERY_TAG, so driver queries are
      * attributable in QUERY_HISTORY. Query Service sends them as {@code queryTag} with
      * every job and keeps its own {@code keboola_service}, {@code service} and {@code runId}
-     * keys, so the driver names itself with {@code client}.
+     * keys, so the driver names itself with {@code client} and its build with {@code version}.
      *
      * {@code tokenId} and {@code projectId} are included when available for
      * per-token / per-project attribution.
@@ -179,6 +179,7 @@ public class KeboolaConnection implements Connection {
     static java.util.Map<String, Object> buildQueryTag(TokenInfo tokenInfo) {
         java.util.Map<String, Object> tag = new java.util.LinkedHashMap<>();
         tag.put("client", DriverConfig.QUERY_TAG_CLIENT);
+        tag.put("version", DriverConfig.DRIVER_VERSION);
         if (tokenInfo != null) {
             if (tokenInfo.getId() != null) {
                 tag.put("tokenId", tokenInfo.getId());
