@@ -670,8 +670,8 @@ class KeboolaDriverIT {
                         "Query Service keys must stay in the tag, was: " + rawTag);
                 assertEquals("jdbc-driver", tag.path("client").asText(),
                         "QUERY_TAG client key missing, was: " + rawTag);
-                assertEquals(DriverConfig.DRIVER_VERSION, tag.path("version").asText(),
-                        "QUERY_TAG version key missing, was: " + rawTag);
+                assertEquals(DriverConfig.DRIVER_VERSION, tag.path("clientVersion").asText(),
+                        "QUERY_TAG clientVersion key missing, was: " + rawTag);
                 assertTrue(tag.hasNonNull("tokenId") && !tag.get("tokenId").asText().isEmpty(),
                         "QUERY_TAG must carry a tokenId for attribution, was: " + rawTag);
                 assertTrue(tag.hasNonNull("projectId"),

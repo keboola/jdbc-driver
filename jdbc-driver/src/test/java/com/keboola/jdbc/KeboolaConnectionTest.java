@@ -349,10 +349,10 @@ class KeboolaConnectionTest {
         Map<String, Object> tag = KeboolaConnection.buildQueryTag(info);
 
         assertEquals("jdbc-driver", tag.get("client"));
-        assertEquals(DriverConfig.DRIVER_VERSION, tag.get("version"));
+        assertEquals(DriverConfig.DRIVER_VERSION, tag.get("clientVersion"));
         assertEquals("12345", tag.get("tokenId"));
         assertEquals(6789, tag.get("projectId"));
-        assertEquals(List.of("client", "version", "tokenId", "projectId"), List.copyOf(tag.keySet()));
+        assertEquals(List.of("client", "clientVersion", "tokenId", "projectId"), List.copyOf(tag.keySet()));
     }
 
     @Test
@@ -375,7 +375,7 @@ class KeboolaConnectionTest {
         Map<String, Object> tag = KeboolaConnection.buildQueryTag(info);
 
         assertEquals("jdbc-driver", tag.get("client"));
-        assertEquals(DriverConfig.DRIVER_VERSION, tag.get("version"));
+        assertEquals(DriverConfig.DRIVER_VERSION, tag.get("clientVersion"));
         assertEquals("12345", tag.get("tokenId"));
         assertFalse(tag.containsKey("projectId"), "projectId must be omitted when owner is null");
     }
@@ -384,7 +384,7 @@ class KeboolaConnectionTest {
     void buildQueryTagHandlesNullTokenInfo() {
         Map<String, Object> tag = KeboolaConnection.buildQueryTag(null);
 
-        assertEquals(Map.of("client", "jdbc-driver", "version", DriverConfig.DRIVER_VERSION), tag);
+        assertEquals(Map.of("client", "jdbc-driver", "clientVersion", DriverConfig.DRIVER_VERSION), tag);
     }
 
     // -------------------------------------------------------------------------
