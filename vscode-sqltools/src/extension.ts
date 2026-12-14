@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { IExtension, IExtensionPlugin, IDriverExtensionApi, IConnection } from '@sqltools/types';
 import { DRIVER_ALIASES, getConnectionUrl, HTTP_TIMEOUT_MS } from './constants';
+import { keboolaFetch } from './http';
 
 const { publisher, name, displayName } = require('../package.json');
 
@@ -12,7 +13,7 @@ async function storageApiGet<T = any>(connectionUrl: string, token: string, path
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), HTTP_TIMEOUT_MS);
   try {
-    const response = await fetch(`https://${connectionUrl}${path}`, {
+    const response = await keboolaFetch(`https://${connectionUrl}${path}`, {
       headers: { 'X-StorageApi-Token': token },
       signal: controller.signal,
     });

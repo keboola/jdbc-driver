@@ -1,5 +1,11 @@
 import { IDriverAlias } from '@sqltools/types';
 
+// tsup inlines package.json at build time; the release workflow sets its version before the build.
+const { version } = require('../package.json');
+
+/** Sent on every HTTP request, so the server can see which extension version a user runs */
+export const USER_AGENT = `keboola-sqltools-driver/${version}`;
+
 /** Driver aliases registered with SQLTools */
 export const DRIVER_ALIASES: IDriverAlias[] = [
   { displayName: 'Keboola', value: 'Keboola' },

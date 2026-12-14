@@ -1,6 +1,7 @@
 package com.keboola.jdbc.http;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.keboola.jdbc.config.DriverConfig;
 import com.keboola.jdbc.exception.KeboolaJdbcException;
 import com.keboola.jdbc.http.model.Branch;
 import com.keboola.jdbc.http.model.Bucket;
@@ -63,6 +64,16 @@ class StorageApiClientTest {
         assertEquals("GET", req.getMethod());
         assertEquals("/v2/storage/tokens/verify", req.getPath());
         assertEquals("test-token", req.getHeader("X-StorageApi-Token"));
+    }
+
+    @Test
+    void request_sendsDriverUserAgent() throws Exception {
+        server.enqueue(jsonResponse(200, Collections.singletonMap("id", "12345")));
+
+        client.verifyToken();
+
+        assertEquals("keboola-jdbc-driver/" + DriverConfig.DRIVER_VERSION,
+                server.takeRequest().getHeader("User-Agent"));
     }
 
     @Test
