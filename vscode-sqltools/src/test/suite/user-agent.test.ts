@@ -1,6 +1,8 @@
 import * as assert from 'assert';
 import { USER_AGENT } from '../../constants';
 import { keboolaFetch } from '../../http';
+import { apiRequest } from '../../api-request';
+import { storageApiGet } from '../../storage-api';
 
 const { version } = require('../../../package.json');
 
@@ -37,5 +39,30 @@ suite('User-Agent header', () => {
       'X-StorageApi-Token': 'test-token',
       'User-Agent': USER_AGENT,
     });
+  });
+
+  function recordFetch(responseBody: string): () => RequestInit | undefined {
+    let sentInit: RequestInit | undefined;
+    globalThis.fetch = (async (_url: string, init: RequestInit) => {
+      sentInit = init;
+      return new Response(responseBody, { status: 200 });
+    }) as typeof fetch;
+    return () => sentInit;
+  }
+
+  test('apiRequest (language server) sends USER_AGENT', async () => {
+    const sentInit = recordFetch('{}');
+
+    await apiRequest('query.keboola.com', '/api/v1/queries', 'test-token', { method: 'POST', body: '{}' });
+
+    assert.strictEqual((sentInit()?.headers as Record<string, string>)['User-Agent'], USER_AGENT);
+  });
+
+  test('storageApiGet (extension host) sends USER_AGENT', async () => {
+    const sentInit = recordFetch('[]');
+
+    await storageApiGet('connection.keboola.com', 'test-token', '/v2/storage/dev-branches');
+
+    assert.strictEqual((sentInit()?.headers as Record<string, string>)['User-Agent'], USER_AGENT);
   });
 });
