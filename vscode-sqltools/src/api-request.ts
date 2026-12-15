@@ -1,7 +1,7 @@
 import { HTTP_TIMEOUT_MS, MAX_RETRIES, QUERY_POLLING } from './constants';
 import { keboolaFetch } from './http';
 
-function sleep(ms: number): Promise<void> {
+export function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 

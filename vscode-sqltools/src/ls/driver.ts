@@ -23,7 +23,7 @@ import {
   HISTORY_PAGE_SIZE,
   CANCEL_REASON,
 } from '../constants';
-import { apiRequest } from '../api-request';
+import { apiRequest, sleep } from '../api-request';
 import {
   KeboolaCredentials,
   QueryJobResponse,
@@ -502,7 +502,7 @@ export default class KeboolaDriver
         );
       }
 
-      await this.sleep(interval);
+      await sleep(interval);
       interval = Math.min(
         interval * QUERY_POLLING.BACKOFF_MULTIPLIER,
         QUERY_POLLING.MAX_INTERVAL_MS
@@ -978,11 +978,5 @@ export default class KeboolaDriver
     options?: { method?: string; body?: string }
   ): Promise<T> {
     return apiRequest<T>(baseUrl, path, this.creds.token, options);
-  }
-
-  // -- Utilities --------------------------------------------------------------
-
-  private sleep(ms: number): Promise<void> {
-    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }
